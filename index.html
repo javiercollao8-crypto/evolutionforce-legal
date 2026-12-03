@@ -124,10 +124,14 @@
   .vid.on video{cursor:pointer}
   .vid-hero{max-width:330px}
   .vcap{color:var(--muted);font-size:14px;text-align:center}
-  .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:thin}
-  .car{scroll-padding:0 20px}
-  .car .it{flex:0 0 min(66vw,250px);scroll-snap-align:center;scroll-snap-stop:always}
-  .car .vid{border-radius:22px}
+  .car{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px;padding:0;margin:0}
+  .car .it{min-width:0}
+  .car .vid{border-radius:20px;border-width:2px}
+  .car .playbtn i{width:48px;height:48px}
+  .car .playbtn i::after{border-left-width:15px;border-top-width:9px;border-bottom-width:9px;margin-left:4px}
+  .car .lab{font-size:14px}
+  .car .lab small{font-size:12.5px}
+  @media(max-width:820px){.car .it.big{grid-column:1/-1;width:100%;max-width:300px;justify-self:center}.car .it.big .vid{border-width:3px}.car .it.big .lab{font-size:15px}}
   .lab{font-weight:600;font-size:15px;margin-top:10px}
   .lab small{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
   .fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
@@ -340,7 +344,13 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
     });
     v.addEventListener("click",()=>{v.paused?v.play():v.pause()});
     // Solo un video a la vez: cuando uno empieza, los demás se detienen (también al reanudar)
-    v.addEventListener("play",()=>{document.querySelectorAll(".vid video").forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
+    v.addEventListener("play",()=>{
+      document.querySelectorAll(".vid video").forEach(o=>{if(o!==v&&!o.paused)o.pause()});
+      // en celular el video que se reproduce se agranda a todo el ancho de la cuadrícula
+      const it=v.closest(".car .it");
+      if(it){document.querySelectorAll(".car .it.big").forEach(x=>{if(x!==it)x.classList.remove("big")});it.classList.add("big");
+        if(window.matchMedia("(max-width:820px)").matches){setTimeout(()=>it.scrollIntoView({behavior:"smooth",block:"center"}),80)}}
+    });
   });
   // Un video que sale de la pantalla se pausa solo
   if("IntersectionObserver" in window){
