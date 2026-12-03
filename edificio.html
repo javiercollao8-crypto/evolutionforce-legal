@@ -169,6 +169,7 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
   .cta .codebox span{color:var(--muted);font-size:14px}
   .cta .codebox b{flex:1;font-family:'Space Grotesk';font-size:24px;letter-spacing:.05em}
   .cta .codebox button{background:var(--green);color:var(--bg);border:0;border-radius:10px;font-weight:700;font-size:15px;padding:10px 16px;cursor:pointer}
+  .cta .oslabel{display:inline-block;background:rgba(183,242,58,.14);color:var(--green);border:1px solid rgba(183,242,58,.5);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
   .cta .other{display:inline-block;margin-top:14px;color:var(--muted);font-size:14px;text-decoration:underline}
   .cta [data-cta]{display:none}
   .cta.show-ios .cta-ios,.cta.show-and .cta-and,.cta.show-all [data-cta]{display:block}
@@ -204,13 +205,15 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
       <p class="lead">Evolution Force ajusta tu sesión cada día a tu energía, tu sueño y tu tiempo. Con 50 % de descuento para quienes entrenan en tu gimnasio.</p>
       <div class="cta" id="descargar">
         <div class="cta-ios" data-cta="ios">
+          <p class="oslabel">Para iPhone</p>
           <a class="big" href="https://apps.apple.com/redeem?ctx=offercodes&id=6804014293&code=GYMEDIFICIO">Canjear mi descuento</a>
-          <p class="hint">Se abre la App Store. Toca «Canjear» y descarga la app.</p>
+          <p class="hint">Solo en iPhone: se abre la App Store. Toca «Canjear» y descarga la app.</p>
         </div>
         <div class="cta-and" data-cta="android">
+          <p class="oslabel">Para Android</p>
           <a class="big" href="https://play.google.com/store/apps/details?id=com.evolutionforce.app">Descargar en Google Play</a>
           <div class="codebox"><span>Tu código</span><b id="codetxt">GYMEDIFICIO</b><button type="button" id="copybtn">Copiar</button></div>
-          <p class="hint">Abre la suscripción dentro de la app y pega el código.</p>
+          <p class="hint">Solo en Android: abre la suscripción dentro de la app y pega el código.</p>
         </div>
         <a class="other" href="#activar" id="otherphone">¿Tienes otro teléfono?</a>
       </div>
