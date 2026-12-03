@@ -162,6 +162,18 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
   .oscard .codecard{margin:auto 0 0;padding:16px 20px}
   .oscard .codecard strong{font-size:clamp(28px,5vw,40px)}
   @media(max-width:820px){.os2{grid-template-columns:1fr}}
+  .cta{margin:6px 0 4px}
+  .cta .big{display:block;width:100%;max-width:420px;text-align:center;background:var(--green);color:var(--bg);font-weight:800;font-size:20px;padding:18px 24px;border-radius:16px}
+  .cta .hint{color:var(--muted);font-size:15px;margin-top:10px;max-width:420px}
+  .cta .codebox{display:flex;align-items:center;gap:12px;max-width:420px;margin-top:12px;background:var(--card);border:2px solid var(--green);border-radius:14px;padding:10px 12px 10px 16px}
+  .cta .codebox span{color:var(--muted);font-size:14px}
+  .cta .codebox b{flex:1;font-family:'Space Grotesk';font-size:24px;letter-spacing:.05em}
+  .cta .codebox button{background:var(--green);color:var(--bg);border:0;border-radius:10px;font-weight:700;font-size:15px;padding:10px 16px;cursor:pointer}
+  .cta .other{display:inline-block;margin-top:14px;color:var(--muted);font-size:14px;text-decoration:underline}
+  .cta [data-cta]{display:none}
+  .cta.show-ios .cta-ios,.cta.show-and .cta-and,.cta.show-all [data-cta]{display:block}
+  .cta.show-all [data-cta]+[data-cta]{margin-top:22px}
+  @media(max-width:820px){.cta .big,.cta .codebox,.cta .hint{max-width:none}}
   .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:flex-start}
   .step i{flex:0 0 44px;height:44px;border-radius:50%;background:var(--green);color:var(--bg);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-family:'Space Grotesk';font-size:20px}
   .step p{font-size:17px;line-height:1.4}
@@ -190,9 +202,17 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
       <div class="eyebrow">Convenio exclusivo para tu comunidad</div>
       <h1>Entrena con un plan hecho para ti. <span>A&nbsp;mitad de precio.</span></h1>
       <p class="lead">Evolution Force ajusta tu sesión cada día a tu energía, tu sueño y tu tiempo. Con 50 % de descuento para quienes entrenan en tu gimnasio.</p>
-      <div class="stores" id="descargar">
-        <a class="store" data-os="ios" href="https://apps.apple.com/cl/app/evolution-force/id6804014293">App Store</a>
-        <a class="store alt" data-os="android" href="https://play.google.com/store/apps/details?id=com.evolutionforce.app">Google Play</a>
+      <div class="cta" id="descargar">
+        <div class="cta-ios" data-cta="ios">
+          <a class="big" href="https://apps.apple.com/redeem?ctx=offercodes&id=6804014293&code=GYMEDIFICIO">Canjear mi descuento</a>
+          <p class="hint">Se abre la App Store. Toca «Canjear» y descarga la app.</p>
+        </div>
+        <div class="cta-and" data-cta="android">
+          <a class="big" href="https://play.google.com/store/apps/details?id=com.evolutionforce.app">Descargar en Google Play</a>
+          <div class="codebox"><span>Tu código</span><b id="codetxt">GYMEDIFICIO</b><button type="button" id="copybtn">Copiar</button></div>
+          <p class="hint">Abre la suscripción dentro de la app y pega el código.</p>
+        </div>
+        <a class="other" href="#activar" id="otherphone">¿Tienes otro teléfono?</a>
       </div>
       <p class="trial"><b>50 % de descuento</b> sobre el precio mensual regular. Cancelas cuando quieras desde tu tienda.</p>
     </div>
@@ -203,7 +223,7 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
   </header>
 
   <section class="sec" id="activar">
-    <h2 style="text-align:center">Activa tu descuento según tu teléfono</h2>
+    <h2 style="text-align:center">Cómo funciona en cada teléfono</h2>
     <p class="sub" style="text-align:center;margin:0 auto 22px;max-width:none">Un beneficio solo para tu comunidad.</p>
     <div class="os2">
       <div class="oscard" id="card-ios">
@@ -370,6 +390,23 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
     var ci=document.getElementById("card-ios"),ca=document.getElementById("card-android");
     if(ios&&ci){ci.classList.add("on");ci.parentNode.insertBefore(ci,ca)}
     else if(and&&ca){ca.classList.add("on");ca.parentNode.insertBefore(ca,ci)}})();
+</script>
+<script>
+  (function(){
+    var c=document.getElementById("descargar"),ua=navigator.userAgent||"";
+    var ios=/iPhone|iPad|iPod/i.test(ua),and=/android/i.test(ua);
+    function mode(m){c.className="cta show-"+m}
+    mode(ios?"ios":and?"and":"all");
+    var o=document.getElementById("otherphone");
+    if(o&&(ios||and)){o.addEventListener("click",function(e){e.preventDefault();mode("all");o.style.display="none"})}else if(o){o.style.display="none"}
+    var b=document.getElementById("copybtn");
+    if(b){b.addEventListener("click",function(){var t=document.getElementById("codetxt").textContent;
+      function ok(){b.textContent="Copiado";setTimeout(function(){b.textContent="Copiar"},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok).catch(function(){})}
+      else{var r=document.createRange();r.selectNodeContents(document.getElementById("codetxt"));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand("copy");ok()}catch(e){}}})}
+    var st=document.getElementById("stickyCta");
+    if(st&&ios){st.href="https://apps.apple.com/redeem?ctx=offercodes&id=6804014293&code=GYMEDIFICIO"}
+  })();
 </script>
 </body>
 </html>
