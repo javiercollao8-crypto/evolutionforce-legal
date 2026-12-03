@@ -125,7 +125,8 @@
   .vid-hero{max-width:330px}
   .vcap{color:var(--muted);font-size:14px;text-align:center}
   .car{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px 20px 14px;margin:0 -20px;scrollbar-width:thin}
-  .car .it{flex:0 0 220px;scroll-snap-align:start}
+  .car{scroll-padding:0 20px}
+  .car .it{flex:0 0 min(66vw,250px);scroll-snap-align:center;scroll-snap-stop:always}
   .car .vid{border-radius:22px}
   .lab{font-weight:600;font-size:15px;margin-top:10px}
   .lab small{display:block;color:var(--muted);font-weight:400;font-size:13.5px;margin-top:2px}
@@ -338,7 +339,14 @@ html{color-scheme:dark}.soc{display:inline-flex;gap:10px;align-items:center}.soc
       box.classList.add("on");v.play().catch(()=>{box.classList.remove("on")});
     });
     v.addEventListener("click",()=>{v.paused?v.play():v.pause()});
+    // Solo un video a la vez: cuando uno empieza, los demás se detienen (también al reanudar)
+    v.addEventListener("play",()=>{document.querySelectorAll(".vid video").forEach(o=>{if(o!==v&&!o.paused)o.pause()})});
   });
+  // Un video que sale de la pantalla se pausa solo
+  if("IntersectionObserver" in window){
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting||e.intersectionRatio<.5){const v=e.target;if(!v.paused)v.pause()}})},{threshold:[0,.5]});
+    document.querySelectorAll(".vid video").forEach(v=>io.observe(v));
+  }
   // Barra fija de descarga en celular: aparece al bajar del inicio y se esconde al llegar al cierre
   (function(){
     const bar=document.getElementById("sticky"),cta=document.getElementById("stickyCta");
