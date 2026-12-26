@@ -44,6 +44,10 @@
   a.mail:hover { border-color: var(--accent); }
   ul { margin: 0 0 14px; padding-left: 20px; }
   li { margin-bottom: 8px; font-size: 15px; }
+  h3 { font-size: 15px; margin: 24px 0 8px; color: var(--text-muted); }
+  details { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  details p { margin: 8px 0 0; color: var(--text-muted); }
 </style>
 </head>
 <body>
@@ -56,14 +60,41 @@
   <p class="sub">Evolution Force — Coach de fuerza adaptativo</p>
 
   <p>¿Tienes un problema, una pregunta o una sugerencia sobre la app? Escríbenos y te respondemos.</p>
-  <a class="mail" href="mailto:javiercollao8@gmail.com">javiercollao8@gmail.com</a>
+  <a class="mail" href="mailto:evolutionforceapp@gmail.com">evolutionforceapp@gmail.com</a>
 
   <h2>Preguntas frecuentes</h2>
-  <ul>
-    <li><strong>¿Cómo elimino mi cuenta?</strong> Desde la app: Perfil → Eliminar Cuenta. Borra tu cuenta y todos tus datos de forma permanente.</li>
-    <li><strong>¿La app funciona sin conexión?</strong> Sí — puedes registrar entrenamientos sin internet; se sincronizan solos cuando vuelves a tener señal.</li>
-    <li><strong>¿Puedo cambiar el idioma o las unidades?</strong> Sí, desde Perfil puedes elegir español/inglés y métrico/imperial en cualquier momento.</li>
-  </ul>
+  <h3>Tu plan</h3>
+  <details><summary>¿Por qué cambian mis ejercicios?</summary><p>Tu plan avanza en bloques de 4 semanas. Dentro de un bloque repites los ejercicios para poder progresar. Al empezar el siguiente, algunos cambian.</p></details>
+  <details><summary>¿Qué es la semana de descarga?</summary><p>Es la cuarta semana de cada bloque. Haces menos series y terminas más lejos del fallo para que el cuerpo se recupere. Después retomas la progresión.</p></details>
+  <details><summary>¿Qué cambia según mi objetivo?</summary><p>Las series, las repeticiones y el descanso. Fuerza usa menos repeticiones y descansos más largos. Hipertrofia usa más repeticiones y más volumen. Si cambias tu objetivo en Perfil, el plan se arma de nuevo.</p></details>
+  <details><summary>¿Qué significa "Prioridad"?</summary><p>Marca los ejercicios de los músculos que elegiste priorizar. Reciben más trabajo en tu plan. Puedes cambiar esa elección en Perfil.</p></details>
+  <details><summary>¿Qué hago si falté a un entrenamiento?</summary><p>Si te faltó alguno la semana pasada, Mi Plan te pregunta si quieres recuperarlo primero o seguir con la semana normal. También puedes saltar un entrenamiento. Si pasan 14 días o más sin entrenar, la primera sesión baja de volumen.</p></details>
+  <h3>Durante el entrenamiento</h3>
+  <details><summary>¿Qué es el RIR?</summary><p>Son las repeticiones que te quedan antes de fallar. "RIR 2" significa terminar la serie cuando todavía podrías hacer 2 más.</p></details>
+  <details><summary>¿Qué es una superserie?</summary><p>Dos ejercicios seguidos, sin descanso entre ellos. Descansas después del segundo. La app las usa para ahorrar tiempo.</p></details>
+  <details><summary>¿Cómo cambio un ejercicio?</summary><p>Toca el ícono de información del ejercicio y elige una alternativa. El cambio vale para esa sesión. Desde el mismo lugar puedes volver al original.</p></details>
+  <details><summary>¿Y si hoy no tengo mi equipo de siempre?</summary><p>En Mi Plan activa "Equipo temporal", marca lo que tienes y elige por cuántos días. Tu plan de fondo no cambia.</p></details>
+  <details><summary>¿Puedo entrenar sin internet?</summary><p>Sí, puedes registrar tu entrenamiento sin señal. Se sincroniza cuando vuelve la conexión.</p></details>
+  <details><summary>¿Puedo cambiar el idioma o las unidades?</summary><p>Sí. En Perfil eliges español, inglés o portugués, y sistema métrico o imperial.</p></details>
+  <h3>Check-in, dolor y recuperación</h3>
+  <details><summary>¿El check-in cambia mi plan?</summary><p>Un check-in ajusta solo la sesión de ese día. Si varios seguidos muestran cansancio, o que te sobra energía, la app también ajusta la exigencia de esos músculos en tu plan.</p></details>
+  <details><summary>¿Qué hago si tengo una lesión o dolor?</summary><p>Marca la zona en el check-in. La app quita los ejercicios que la cargan y busca reemplazos. En cada check-in te pregunta si sigue la molestia. La app no reemplaza a un profesional de salud: si el dolor es fuerte o no se va, consulta.</p></details>
+  <details><summary>¿Cómo funciona la pregunta del periodo?</summary><p>Aparece en el check-in de perfiles de mujer. Con dolor moderado baja el peso. Con dolor fuerte eliges entre descansar o hacer una sesión suave. La respuesta no se guarda y puedes apagar la pregunta en Perfil.</p></details>
+  <details><summary>¿Qué muestra la recuperación muscular?</summary><p>Un mapa del cuerpo con los músculos más y menos cargados. Es una estimación según las series que hiciste y el tiempo que ha pasado.</p></details>
+  <h3>Progreso, peso y nutrición</h3>
+  <details><summary>¿Cómo se calculan mis récords?</summary><p>La app toma el mayor peso que registraste en cada ejercicio. Con el mismo peso, cuenta la serie con más repeticiones.</p></details>
+  <details><summary>¿Dónde veo mi progreso en un ejercicio?</summary><p>Abre Mi Registro desde Inicio, en "Ver todo", y toca el ícono de gráfico. Necesitas al menos 2 sesiones de ese ejercicio.</p></details>
+  <details><summary>¿Cada cuánto debo pesarme?</summary><p>Una vez por semana es suficiente. La app mira la tendencia de varias semanas, porque el peso cambia de un día a otro.</p></details>
+  <details><summary>¿Cómo se calculan mis calorías y macros?</summary><p>Con tu peso, altura, edad, género y días de entrenamiento, según tu objetivo. Si registras tu peso, la app revisa la meta cada 2 semanas y la ajusta cuando la tendencia es clara.</p></details>
+  <details><summary>¿Para qué sirve el chequeo semanal?</summary><p>Una vez por semana te pregunta cómo va tu progreso. Según tu respuesta, propone un cambio en el entrenamiento, la comida o el cardio. Tú decides si lo aplicas.</p></details>
+  <h3>Tus rutinas</h3>
+  <details><summary>¿Puedo usar mi propia rutina?</summary><p>Sí. En Mis rutinas creas las tuyas y eliges si quieres que la app suba el peso por ti. Con 2 o más puedes armar un programa.</p></details>
+  <details><summary>¿Y si un ejercicio no está en la lista?</summary><p>Búscalo por su nombre y toca "Crear". Eliges el músculo, el equipo y si se mide por peso o por tiempo.</p></details>
+  <h3>Suscripción y cuenta</h3>
+  <details><summary>¿Cómo cancelo mi suscripción?</summary><p>Desde las suscripciones de tu cuenta en App Store o Google Play. Para que no se cobre la prueba gratis, cancela al menos 24 horas antes de que termine. Borrar la app no cancela la suscripción.</p></details>
+  <details><summary>Cambié de teléfono, ¿pierdo mis datos?</summary><p>No. Inicia sesión con la misma cuenta y recuperas tus entrenamientos. Las fotos de progreso se quedan en el teléfono donde las guardaste.</p></details>
+  <details><summary>¿Cómo elimino mi cuenta?</summary><p>En Perfil, al final, toca "Eliminar cuenta". Se borran tus datos de forma permanente. Si tienes una suscripción, cancélala también en tu tienda.</p></details>
+
 
   <h2>Otros documentos</h2>
   <ul>
